@@ -3,9 +3,9 @@ const mysql = require('mysql2/promise');
 const pool = mysql.createPool({
     host: 'localhost',
     user: 'root',
-    password: 'root123',
+    password: '',
     database: 'Calificaciones',
-    port: 3308,
+    port: 3307,
 });
 
 // const promisePool = pool.promise();

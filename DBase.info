@@ -1,0 +1,131 @@
+--SCRIPT DE BASE DE DATOS!!
+
+create database Calificaciones
+use  Calificaciones
+
+
+create table usuarios (
+	id_user int auto_increment not null,
+    nombre varchar(50) not null,
+    apellido varchar(50) not null,
+    tipo_user varchar(50),
+    
+    primary key(id_user)
+)
+
+create table alumnos_prop (
+	id_alumno int,
+    estado varchar(30) not null,
+    
+    foreign key(id_alumno) references usuarios(id_user)
+)
+
+create table kardex (
+	id_alumno int ,
+    materia varchar(100) not null,
+    calificacion int not null,
+
+	foreign key(id_alumno) references usuarios(id_user),
+    primary key(id_alumno, materia)
+)
+
+-- ADD USERNAME/PASS -------------------------------------------------------
+ALTER TABLE usuarios
+ADD COLUMN username VARCHAR(50) NOT NULL UNIQUE,
+ADD COLUMN password VARCHAR(255) NOT NULL;
+
+-- RESET AUTO_INC -------------------------------------------------------
+ALTER TABLE usuarios AUTO_INCREMENT = 0;
+
+select * from usuarios limit 10
+
+-- USUARIO -------------------------------------------------------
+CREATE USER 'master'@'localhost' IDENTIFIED BY 'Master1';
+GRANT SELECT, INSERT, UPDATE, DELETE ON Calificaciones.* TO 'master'@'localhost';
+
+DROP USER 'ronin'@'localhost';
+SELECT User, Host FROM mysql.user;
+
+SHOW GRANTS FOR 'master'@'localhost';
+
+
+repair table mysql.db
+
+
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'root123';
+FLUSH PRIVILEGES;
+EXIT;
+
+
+-- REGISTROS -------------------------------------------------------
+delete from usuarios
+delete from alumnos_prop
+delete from kardex
+INSERT INTO usuarios (nombre, apellido, tipo_user, username, password) VALUES
+( 'Sofía', 'González', 'alumno', 'sofia.gonzalez', 'password_1'),
+( 'Diego', 'López', 'alumno', 'diego.lopez', 'password_2'),
+( 'Valentina', 'Ramírez', 'alumno', 'valentina.ramirez', 'password_3'),
+( 'Mateo', 'Díaz', 'alumno', 'mateo.diaz', 'password_4'),
+( 'Camila', 'Torres', 'alumno', 'camila.torres', 'password_5'),
+( 'Santiago', 'Ruiz', 'alumno', 'santiago.ruiz', 'password_6'),
+( 'Isabella', 'Sánchez', 'alumno', 'isabella.sanchez', 'password_7'),
+( 'Sebastián', 'Vázquez', 'alumno', 'sebastian.vazquez', 'password_8'),
+( 'Valeria', 'Cruz', 'alumno', 'valeria.cruz', 'password_9'),
+( 'Alejandro', 'Méndez', 'alumno', 'alejandro.mendez', 'password_10')
+--contraseñas en texto plano (temporal)
+
+select * from alumnos_prop
+INSERT INTO alumnos_prop (id_alumno, estado) VALUES
+(1, 'alta'),
+(2, 'alta'),
+(3, 'alta'),
+(4, 'alta'),
+(5, 'alta'),
+(6, 'alta'),
+(7, 'alta'),
+(8, 'alta'),
+(9, 'baja'),
+(10, 'baja'),
+
+select * from kardex
+insert into kardex (id_alumno, materia, calificacion) values
+(1, 'español', 95),
+(1, 'ingles', 88),
+(1, 'matematicas', 92),
+(1, 'ciencias', 97),
+(2, 'español', 87),
+(2, 'ingles', 91),
+(2, 'matematicas', 85),
+(2, 'ciencias', 89),
+(3, 'español', 78),
+(3, 'ingles', 82),
+(3, 'matematicas', 75),
+(3, 'ciencias', 80),
+(4, 'español', 90),
+(4, 'ingles', 94),
+(4, 'matematicas', 88),
+(4, 'ciencias', 91),
+(5, 'español', 83),
+(5, 'ingles', 86),
+(5, 'matematicas', 81),
+(5, 'ciencias', 84),
+(6, 'español', 96),
+(6, 'ingles', 90),
+(6, 'matematicas', 93),
+(6, 'ciencias', 98),
+(7, 'español', 89),
+(7, 'ingles', 92),
+(7, 'matematicas', 86),
+(7, 'ciencias', 90),
+(8, 'español', 76),
+(8, 'ingles', 79),
+(8, 'matematicas', 73),
+(8, 'ciencias', 77),
+(9, 'español', 91),
+(9, 'ingles', 95),
+(9, 'matematicas', 89),
+(9, 'ciencias', 92),
+(10, 'español', 84),
+(10, 'ingles', 87),
+(10, 'matematicas', 82),
+(10, 'ciencias', 85)
